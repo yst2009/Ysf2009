@@ -16,28 +16,63 @@ const geistMono = Geist_Mono({
 
 const { personal } = portfolioData;
 
+const SITE_URL = "https://protofilo-xi.vercel.app";
+const TITLE = `${personal.name} — Backend Engineer | PostgreSQL, Laravel & AI Automation | Founder, Botify-Agents`;
+const DESCRIPTION =
+  "Portfolio of Youssef Mohamad, a Backend Engineer in Egypt who builds multi-tenant SaaS, event-driven automation with n8n and WhatsApp Cloud API, and high-performance PostgreSQL systems. Founder of Botify-Agents.";
+
 export const metadata: Metadata = {
-  title: `${personal.name} — ${personal.headline}`,
-  description: personal.summary,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITLE,
+    template: "%s | Youssef Mohamad",
+  },
+  description: DESCRIPTION,
   keywords: [
+    "Youssef Mohamad",
     "Backend Engineer",
+    "Backend Developer Egypt",
     "PostgreSQL",
     "PL/pgSQL",
-    "Laravel",
+    "Laravel Developer",
     "PHP",
-    "Docker",
-    "AWS",
-    "Botify-Agents",
-    "Multi-Tenancy",
+    "n8n Developer",
+    "WhatsApp Cloud API",
+    "Multi-Tenant SaaS",
     "Event-Driven Architecture",
     "AI Automation",
-    personal.location,
+    "Botify-Agents",
+    "Dextra-tech",
+    "portfolio",
   ],
-  authors: [{ name: personal.name }],
+  authors: [{ name: personal.name, url: personal.github }],
+  creator: personal.name,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: `${personal.name} — ${personal.headline}`,
-    description: personal.summary,
-    type: "website",
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: `${personal.name} — Portfolio`,
+    locale: "en_US",
+    type: "profile",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
   },
 };
 
