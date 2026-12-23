@@ -6,8 +6,8 @@ import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { portfolioData } from "@/data/portfolioData";
+import { SITE_URL } from "@/config/site";
 
-const SITE_URL = "https://protofilo-xi.vercel.app";
 const { personal, experiences, projects, certifications } = portfolioData;
 
 const structuredData = [

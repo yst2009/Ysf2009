@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import { portfolioData } from "@/data/portfolioData";
+import { SITE_URL } from "@/config/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,7 +17,6 @@ const geistMono = Geist_Mono({
 
 const { personal } = portfolioData;
 
-const SITE_URL = "https://protofilo-xi.vercel.app";
 const TITLE = `${personal.name} — Backend Engineer | PostgreSQL, Laravel & AI Automation | Founder, Botify-Agents`;
 const DESCRIPTION =
   "Portfolio of Youssef Mohamad, a Backend Engineer in Egypt who builds multi-tenant SaaS, event-driven automation with n8n and WhatsApp Cloud API, and high-performance PostgreSQL systems. Founder of Botify-Agents.";

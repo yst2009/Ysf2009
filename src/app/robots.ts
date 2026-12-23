@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
+import { SITE_URL } from '@/config/site'
 
-const BASE_URL = 'https://protofilo-xi.vercel.app'
+const BASE_URL = SITE_URL
 
 export default function robots(): MetadataRoute.Robots {
   return {
