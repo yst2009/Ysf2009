@@ -1,12 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
 import { motion, useInView } from "framer-motion";
 import {
   ArrowRight,
   CircleAlert,
-  FileCode2,
   GitBranch,
   TrendingUp,
   Wrench,
@@ -251,15 +249,6 @@ function CaseStudyCard({ study, idx, inView }: { study: CaseStudy; idx: number; 
       {/* CTA row */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <a
-            href="#architecture"
-            className="group inline-flex items-center gap-1.5 text-xs text-muted hover:text-fg transition-colors"
-          >
-            <FileCode2 size={13} strokeWidth={1.6} />
-            <span className="underline-offset-4 group-hover:underline">
-              View Architecture / Repo
-            </span>
-          </a>
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
@@ -270,13 +259,6 @@ function CaseStudyCard({ study, idx, inView }: { study: CaseStudy; idx: number; 
             Engineering Challenges &amp; Fixes
           </button>
         </div>
-        <Link
-          href="#contact"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-[#04130c] transition-opacity hover:opacity-90"
-        >
-          Build Similar System
-          <ArrowRight size={14} strokeWidth={2} />
-        </Link>
       </div>
     </motion.article>
   );

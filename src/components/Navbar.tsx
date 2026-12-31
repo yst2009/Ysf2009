@@ -73,7 +73,9 @@ export default function Navbar() {
           {/* Right CTA */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href={`mailto:${personal.email}`}
+              href={personal.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-fg bg-elev border border-line rounded-lg px-3.5 py-2 hover:border-line-strong hover:bg-elev-hi transition-all duration-200"
             >
               <span>Get in Touch</span>
@@ -113,7 +115,9 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href={`mailto:${personal.email}`}
+              href={personal.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 text-xs font-mono font-medium text-fg bg-elev border border-line rounded-lg py-3 mt-2"
             >
               Get in Touch
