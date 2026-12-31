@@ -11,6 +11,7 @@ export interface ExperienceItem {
   subtitle?: string;
   points: string[];
   link?: string;
+  linkLabel?: string;
   techStack?: string[];
 }
 
@@ -56,10 +57,11 @@ export const portfolioData = {
     {
       type: "Startup",
       title: "Botify-Agents",
-      role: "Founder / Startup Project",
+      role: "Founder & Architect",
       period: "03/2026 – Present",
       subtitle: "Multi-tenant AI sales automation platform for real estate brokerages (Dextra-tech)",
-      link: "https://github.com/yst2009/botify-ai-landing-page",
+      link: "https://www.dextrasolutions.tech/",
+      linkLabel: "Visit Website",
       points: [
         "AI agents handle WhatsApp text/voice leads, match live inventory, and send photos to help close deals.",
         "Architected a multi-tenant SaaS using Redis & Supabase (PostgreSQL), achieving 9s text / 15s voice / 12s image response latency with strict tenant isolation.",
@@ -70,8 +72,8 @@ export const portfolioData = {
     {
       type: "Freelance",
       title: "NileFlow AI",
-      role: "Freelance Backend & Automation Engineer",
-      period: "09/2026 – 09/2026",
+      role: "Backend & Automation Engineer",
+      period: "09/2026",
       subtitle: "Voice-driven B2B pharmaceutical ordering and inventory platform built across 3 integrated subsystems",
       link: "https://github.com/yst2009/Nile-Flow-ai/",
       points: [

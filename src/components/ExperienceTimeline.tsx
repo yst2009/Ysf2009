@@ -111,9 +111,9 @@ export default function ExperienceTimeline() {
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/80 mt-2 flex-shrink-0" />
                           <div>
-                            <span className="text-fg font-mono text-[11px] sm:text-xs font-semibold mr-1.5">
+                            <span className="text-fg font-mono text-[11px] sm:text-xs font-semibold">
                               {label}
-                            </span>
+                            </span>{" "}
                             <span>{description}</span>
                           </div>
                         </li>
@@ -154,7 +154,7 @@ export default function ExperienceTimeline() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-fg bg-elev border border-line rounded-md px-3 py-1.5 hover:border-line-strong transition-colors"
                     >
-                      <span>Inspect Repository</span>
+                      <span>{exp.linkLabel ?? "Inspect Repository"}</span>
                       <ArrowUpRight size={12} className="text-dim" />
                     </a>
                   </div>

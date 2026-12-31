@@ -37,7 +37,7 @@ export const caseStudies: CaseStudy[] = [
     index: "01",
     title: "Botify Agents",
     tagline: "AI WhatsApp sales platform for real estate brokerages",
-    role: "Founder / Architect",
+    role: "Founder & Architect",
     period: "03/2026 – Present",
     problem: [
       {
@@ -121,7 +121,7 @@ export const caseStudies: CaseStudy[] = [
     index: "02",
     title: "NileFlow AI",
     tagline: "Voice-driven ordering and stock sync for pharma distribution",
-    role: "Freelance Backend & Automation Engineer",
+    role: "Backend & Automation Engineer",
     period: "09/2026",
     problem: [
       {
