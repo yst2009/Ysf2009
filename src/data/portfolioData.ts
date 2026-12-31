@@ -29,6 +29,7 @@ export interface CertificationItem {
   location: string;
   description: string;
   verifyUrl?: string;
+  imageUrl?: string;
 }
 
 export const portfolioData = {
@@ -171,6 +172,15 @@ export const portfolioData = {
 
   // الشهادات مع روابط الإثبات
   certifications: [
+    {
+      title: "3rd Place Winner — n8n Automation Hackathon",
+      issuer: "n8n",
+      period: "Nov 2026",
+      location: "",
+      description:
+        "Awarded 3rd place for architecting NileFlow AI — a voice-driven B2B pharmaceutical ordering and inventory sync pipeline built with PostgreSQL (pg_trgm, PL/pgSQL), Supabase, and Microsoft Graph API.",
+      imageUrl: "/n8n-hackathon-3rd-place.webp",
+    },
     {
       title: "Back-end Laravel Training Program",
       issuer: "Huma Volve",

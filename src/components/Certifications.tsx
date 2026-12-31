@@ -94,60 +94,88 @@ export default function Certifications() {
 
         {/* Certifications Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {certifications.map((cert, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 18 }}
-              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-              transition={{
-                duration: 0.5,
-                delay: 0.15 + idx * 0.08,
-                ease: "easeOut",
-              }}
-              className="bg-panel border border-line rounded-xl p-6 hover:border-line-strong hover:-translate-y-0.5 transition-all duration-200 flex items-start gap-4"
-            >
-              <div className="w-10 h-10 rounded-lg bg-elev border border-line flex items-center justify-center flex-shrink-0 mt-0.5">
-                <Award size={18} strokeWidth={1.5} className="text-muted" />
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <span className="font-mono text-[10px] text-dim uppercase tracking-widest">
-                    Verified Credential
-                  </span>
-                  <span className="font-mono text-xs text-dim">
-                    {cert.period}
-                  </span>
+          {certifications.map((cert, idx) => {
+            const cardBody = (
+              <>
+                <div className="w-10 h-10 rounded-lg bg-elev border border-line flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Award size={18} strokeWidth={1.5} className="text-muted" />
                 </div>
 
-                <h3 className="text-sm sm:text-base font-semibold text-fg mb-1">
-                  {cert.title}
-                </h3>
-
-                <p className="text-xs text-muted mb-2 font-mono">
-                  {cert.issuer} · {cert.location}
-                </p>
-
-                <p className="text-xs text-dim leading-relaxed mb-3">
-                  {cert.description}
-                </p>
-
-                {cert.verifyUrl && (
-                  <div className="pt-2 border-t border-line/60">
-                    <a
-                      href={cert.verifyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-fg transition-colors"
-                    >
-                      <span>Verify Certificate</span>
-                      <ArrowUpRight size={11} className="text-dim" />
-                    </a>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="font-mono text-[10px] text-dim uppercase tracking-widest">
+                      {cert.imageUrl ? "Hackathon Award" : "Verified Credential"}
+                    </span>
+                    <span className="font-mono text-xs text-dim">
+                      {cert.period}
+                    </span>
                   </div>
+
+                  <h3 className="text-sm sm:text-base font-semibold text-fg mb-1">
+                    {cert.title}
+                  </h3>
+
+                  <p className="text-xs text-muted mb-2 font-mono">
+                    {cert.location ? `${cert.issuer} · ${cert.location}` : cert.issuer}
+                  </p>
+
+                  <p className="text-xs text-dim leading-relaxed mb-3">
+                    {cert.description}
+                  </p>
+
+                  {cert.verifyUrl && (
+                    <div className="pt-2 border-t border-line/60">
+                      <a
+                        href={cert.verifyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-fg transition-colors"
+                      >
+                        <span>Verify Certificate</span>
+                        <ArrowUpRight size={11} className="text-dim" />
+                      </a>
+                    </div>
+                  )}
+
+                  {cert.imageUrl && (
+                    <div className="pt-2 border-t border-line/60">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted group-hover:text-fg transition-colors">
+                        <span>View Award Photo</span>
+                        <ArrowUpRight size={11} className="text-dim" />
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </>
+            );
+
+            return (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 18 }}
+                animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+                transition={{
+                  duration: 0.5,
+                  delay: 0.15 + idx * 0.08,
+                  ease: "easeOut",
+                }}
+                className="bg-panel border border-line rounded-xl p-6 hover:border-line-strong hover:-translate-y-0.5 transition-all duration-200"
+              >
+                {cert.imageUrl ? (
+                  <a
+                    href={cert.imageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-start gap-4"
+                  >
+                    {cardBody}
+                  </a>
+                ) : (
+                  <div className="flex items-start gap-4">{cardBody}</div>
                 )}
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
