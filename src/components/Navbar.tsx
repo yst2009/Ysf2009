@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
-import ThemeToggle from "./ThemeToggle";
 
 const NAV_LINKS = [
   { label: "Experience", href: "#experience" },
@@ -73,7 +72,6 @@ export default function Navbar() {
 
           {/* Right CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <ThemeToggle />
             <a
               href={`mailto:${personal.email}`}
               className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-fg bg-elev border border-line rounded-lg px-3.5 py-2 hover:border-line-strong hover:bg-elev-hi transition-all duration-200"
@@ -121,10 +119,6 @@ export default function Navbar() {
               Get in Touch
               <ArrowUpRight size={13} strokeWidth={1.5} />
             </a>
-            <div className="flex items-center justify-between pt-2">
-              <span className="font-mono text-[10px] text-dim uppercase tracking-widest">Theme</span>
-              <ThemeToggle />
-            </div>
           </motion.div>
         )}
       </AnimatePresence>

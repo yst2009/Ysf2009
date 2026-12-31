@@ -61,7 +61,7 @@ export const portfolioData = {
       period: "03/2026 – Present",
       subtitle: "Multi-tenant AI sales automation platform for real estate brokerages (Dextra-tech)",
       link: "https://www.dextrasolutions.tech/",
-      linkLabel: "Visit Website",
+      linkLabel: "https://www.dextrasolutions.tech/",
       points: [
         "AI agents handle WhatsApp text/voice leads, match live inventory, and send photos to help close deals.",
         "Architected a multi-tenant SaaS using Redis & Supabase (PostgreSQL), achieving 9s text / 15s voice / 12s image response latency with strict tenant isolation.",
