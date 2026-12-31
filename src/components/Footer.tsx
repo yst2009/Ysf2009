@@ -4,9 +4,9 @@ export default function Footer() {
   const { personal } = portfolioData;
 
   return (
-    <footer className="border-t border-[#1E222D] py-10 px-6 md:px-10 bg-[#090A0F]">
-      <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#6B7280]">
-        <p className="font-semibold text-[#9CA3AF]">
+    <footer className="border-t border-line py-10 px-6 md:px-10 bg-bg">
+      <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-dim">
+        <p className="font-semibold text-muted">
           youssef.dev
         </p>
         <p className="text-center">

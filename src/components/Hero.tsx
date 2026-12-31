@@ -60,7 +60,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className="inline-flex items-center gap-2 text-xs font-mono font-medium bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full px-3.5 py-1.5 w-fit max-w-full mb-5 sm:mb-6"
+            className="inline-flex items-center gap-2 text-xs font-mono font-medium bg-emerald-500/10 border border-emerald-500/20 text-accent rounded-full px-3.5 py-1.5 w-fit max-w-full mb-5 sm:mb-6"
           >
             <span className="relative flex h-2 w-2 flex-shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -76,7 +76,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-            className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F4F4F5] leading-[1.1] sm:leading-[1.08] mb-3 break-words"
+            className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-fg leading-[1.1] sm:leading-[1.08] mb-3 break-words"
           >
             {personal.name}
           </motion.h1>
@@ -86,7 +86,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.16, ease: "easeOut" }}
-            className="font-mono text-sm sm:text-base font-medium text-[#9CA3AF] mb-5 sm:mb-6 tracking-tight leading-relaxed"
+            className="font-mono text-sm sm:text-base font-medium text-muted mb-5 sm:mb-6 tracking-tight leading-relaxed"
           >
             {personal.headline}
           </motion.p>
@@ -96,7 +96,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.24, ease: "easeOut" }}
-            className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed max-w-2xl mb-8"
+            className="text-sm sm:text-base text-muted leading-relaxed max-w-2xl mb-8"
           >
             {personal.summary}
           </motion.p>
@@ -111,7 +111,7 @@ export default function Hero() {
             <a
               href="#experience"
               onClick={scrollToExperience}
-              className="inline-flex items-center gap-2 bg-[#F4F4F5] text-[#090A0F] text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-white hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+              className="inline-flex items-center gap-2 bg-fg text-bg text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg hover:opacity-90 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
             >
               <span>Inspect Systems</span>
               <ArrowRight size={14} />
@@ -121,7 +121,7 @@ export default function Hero() {
               href={personal.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#F4F4F5] bg-[#111318] border border-[#1E222D] rounded-lg px-4 py-2.5 hover:border-[#2E3544] hover:bg-[#14171F] transition-all duration-200"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-fg bg-panel border border-line rounded-lg px-4 py-2.5 hover:border-line-strong hover:bg-elev transition-all duration-200"
             >
               <LinkedinIcon size={14} />
               <span>LinkedIn</span>
@@ -131,7 +131,7 @@ export default function Hero() {
               href={personal.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#9CA3AF] hover:text-[#F4F4F5] bg-[#111318] border border-[#1E222D] rounded-lg px-4 py-2.5 hover:border-[#2E3544] hover:bg-[#14171F] transition-all duration-200"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-muted hover:text-fg bg-panel border border-line rounded-lg px-4 py-2.5 hover:border-line-strong hover:bg-elev transition-all duration-200"
             >
               <GithubIcon size={14} />
               <span>GitHub</span>
@@ -146,25 +146,25 @@ export default function Hero() {
           transition={{ duration: 0.55, delay: 0.2, ease: "easeOut" }}
           className="lg:col-span-5 flex justify-center lg:justify-end w-full"
         >
-          <div className="w-full max-w-full sm:max-w-md bg-[#111318] border border-[#1E222D] rounded-2xl p-5 sm:p-7 shadow-xl hover:border-[#2E3544] transition-colors">
+          <div className="w-full max-w-full sm:max-w-md bg-panel border border-line rounded-2xl p-5 sm:p-7 shadow-xl hover:border-line-strong transition-colors">
             {/* Top Identity */}
             <div className="flex items-center justify-between gap-3 mb-5 sm:mb-6">
               <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#14171F] border border-[#1E222D] flex items-center justify-center font-mono text-base sm:text-lg font-bold text-[#F4F4F5] flex-shrink-0">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-elev border border-line flex items-center justify-center font-mono text-base sm:text-lg font-bold text-fg flex-shrink-0">
                   YM
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-[#F4F4F5] tracking-wide truncate">
+                  <p className="text-sm font-semibold text-fg tracking-wide truncate">
                     YOUSSEF MOHAMAD
                   </p>
-                  <p className="font-mono text-xs text-[#6B7280] truncate mt-0.5">
+                  <p className="font-mono text-xs text-dim truncate mt-0.5">
                     Backend & Systems Engineer
                   </p>
                 </div>
               </div>
 
               {/* Status Indicator */}
-              <div className="flex items-center gap-1.5 font-mono text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-2.5 py-1 flex-shrink-0">
+              <div className="flex items-center gap-1.5 font-mono text-[11px] text-accent bg-emerald-500/10 border border-emerald-500/20 rounded-full px-2.5 py-1 flex-shrink-0">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
@@ -173,41 +173,41 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="h-px bg-[#1E222D] mb-5 sm:mb-6" />
+            <div className="h-px bg-line mb-5 sm:mb-6" />
 
             {/* Metric Blocks */}
             <div className="space-y-3.5 mb-5 sm:mb-6">
               {/* Metric Block 1 (Multi-Tenancy & Backend Infrastructure) */}
-              <div className="bg-[#14171F] border border-[#1E222D] rounded-xl p-3.5 sm:p-4">
-                <p className="font-mono text-[11px] text-emerald-400 font-semibold tracking-wide mb-1.5">
+              <div className="bg-elev border border-line rounded-xl p-3.5 sm:p-4">
+                <p className="font-mono text-[11px] text-accent font-semibold tracking-wide mb-1.5">
                   Architecture: Multi-Tenant SaaS
                 </p>
-                <p className="text-[#F4F4F5] text-xs font-mono leading-relaxed">
+                <p className="text-fg text-xs font-mono leading-relaxed">
                   Redis SaaS · 9s text / 15s voice / 12s image response latency
                 </p>
               </div>
 
               {/* Metric Block 2 (Database & Low-Level Optimization) */}
-              <div className="bg-[#14171F] border border-[#1E222D] rounded-xl p-3.5 sm:p-4">
-                <p className="font-mono text-[11px] text-[#9CA3AF] font-semibold tracking-wide mb-1.5">
+              <div className="bg-elev border border-line rounded-xl p-3.5 sm:p-4">
+                <p className="font-mono text-[11px] text-muted font-semibold tracking-wide mb-1.5">
                   Database Internals: PostgreSQL
                 </p>
-                <p className="text-[#9CA3AF] text-xs font-mono leading-relaxed">
+                <p className="text-muted text-xs font-mono leading-relaxed">
                   PL/pgSQL routines & pg_trgm phonetic search, cutting latency to 5s (NileFlow AI)
                 </p>
               </div>
             </div>
 
             {/* Footer Tech Badges */}
-            <div className="pt-4 border-t border-[#1E222D]/60 space-y-2.5">
-              <p className="font-mono text-[10px] text-[#6B7280] uppercase tracking-wider">
+            <div className="pt-4 border-t border-line/60 space-y-2.5">
+              <p className="font-mono text-[10px] text-dim uppercase tracking-wider">
                 Core Systems Stack
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {TECH_PILLS.map((pill) => (
                   <span
                     key={pill}
-                    className="font-mono text-[11px] bg-[#14171F] border border-[#1E222D] text-[#9CA3AF] rounded px-2.5 py-1 hover:border-[#2E3544] hover:text-[#F4F4F5] transition-colors"
+                    className="font-mono text-[11px] bg-elev border border-line text-muted rounded px-2.5 py-1 hover:border-line-strong hover:text-fg transition-colors"
                   >
                     {pill}
                   </span>

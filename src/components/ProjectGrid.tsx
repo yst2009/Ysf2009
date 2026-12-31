@@ -31,16 +31,16 @@ export default function ProjectGrid() {
     >
       {/* Header */}
       <div className="mb-14">
-        <p className="font-mono text-xs text-[#6B7280] uppercase tracking-widest mb-3">
+        <p className="font-mono text-xs text-dim uppercase tracking-widest mb-3">
           Independent Architectures
         </p>
-        <h2 className="text-3xl md:text-4xl font-bold text-[#F4F4F5] tracking-tight">
+        <h2 className="text-3xl md:text-4xl font-bold text-fg tracking-tight">
           Featured Engineering Projects
         </h2>
-        <p className="text-sm text-[#9CA3AF] mt-2 max-w-xl">
+        <p className="text-sm text-muted mt-2 max-w-xl">
           Production systems, automation workflows, and multi-tenant backends engineered with clean contracts.
         </p>
-        <div className="w-12 h-px bg-[#1E222D] mt-4" />
+        <div className="w-12 h-px bg-line mt-4" />
       </div>
 
       {/* Grid */}
@@ -58,39 +58,39 @@ export default function ProjectGrid() {
               delay: idx * 0.08,
               ease: "easeOut",
             }}
-            className="group bg-[#111318] border border-[#1E222D] rounded-xl p-6 flex flex-col justify-between hover:border-[#2E3544] hover:-translate-y-1 transition-all duration-200"
+            className="group bg-panel border border-line rounded-xl p-6 flex flex-col justify-between hover:border-line-strong hover:-translate-y-1 transition-all duration-200"
           >
             <div>
               {/* Timeline Period */}
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="font-mono text-[10px] text-[#6B7280] bg-[#14171F] border border-[#1E222D] rounded px-2.5 py-0.5">
+                <span className="font-mono text-[10px] text-dim bg-elev border border-line rounded px-2.5 py-0.5">
                   {proj.period}
                 </span>
               </div>
 
               {/* Title */}
-              <h3 className="text-base font-semibold text-[#F4F4F5] group-hover:text-white transition-colors mb-2.5">
+              <h3 className="text-base font-semibold text-fg group-hover:text-white transition-colors mb-2.5">
                 {proj.title}
               </h3>
 
               {/* Exact Description from Resume */}
-              <p className="text-xs sm:text-sm text-[#9CA3AF] leading-relaxed mb-4">
+              <p className="text-xs sm:text-sm text-muted leading-relaxed mb-4">
                 {proj.description}
               </p>
             </div>
 
             {/* GitHub Repository Link */}
             {proj.githubUrl && (
-              <div className="pt-4 border-t border-[#1E222D]/60 flex items-center">
+              <div className="pt-4 border-t border-line/60 flex items-center">
                 <a
                   href={proj.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-[#9CA3AF] hover:text-[#F4F4F5] bg-[#14171F] border border-[#1E222D] rounded-md px-3 py-1.5 hover:border-[#2E3544] transition-all duration-150"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-muted hover:text-fg bg-elev border border-line rounded-md px-3 py-1.5 hover:border-line-strong transition-all duration-150"
                 >
                   <GithubIcon size={12} />
                   <span>Inspect Source</span>
-                  <ArrowUpRight size={11} className="text-[#6B7280]" />
+                  <ArrowUpRight size={11} className="text-dim" />
                 </a>
               </div>
             )}

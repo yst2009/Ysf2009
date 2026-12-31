@@ -56,12 +56,12 @@ function CopyButton({ textToCopy }: { textToCopy: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="p-1.5 text-[#6B7280] hover:text-[#F4F4F5] bg-[#14171F] border border-[#1E222D] rounded-md transition-colors"
+      className="p-1.5 text-dim hover:text-fg bg-elev border border-line rounded-md transition-colors"
       title="Copy to clipboard"
       aria-label="Copy to clipboard"
     >
       {copied ? (
-        <Check size={13} strokeWidth={1.5} className="text-emerald-400" />
+        <Check size={13} strokeWidth={1.5} className="text-accent" />
       ) : (
         <Copy size={13} strokeWidth={1.5} />
       )}
@@ -120,16 +120,16 @@ export default function Contact() {
     >
       {/* Header */}
       <div className="mb-14">
-        <p className="font-mono text-xs text-[#6B7280] uppercase tracking-widest mb-3">
+        <p className="font-mono text-xs text-dim uppercase tracking-widest mb-3">
           Direct Inquiries
         </p>
-        <h2 className="text-3xl md:text-4xl font-bold text-[#F4F4F5] tracking-tight">
+        <h2 className="text-3xl md:text-4xl font-bold text-fg tracking-tight">
           Verified Contact Channels
         </h2>
-        <p className="text-sm text-[#9CA3AF] mt-2 max-w-xl">
+        <p className="text-sm text-muted mt-2 max-w-xl">
           Direct communication channels for engineering collaboration, backend roles, and high-concurrency systems.
         </p>
-        <div className="w-12 h-px bg-[#1E222D] mt-4" />
+        <div className="w-12 h-px bg-line mt-4" />
       </div>
 
       <div
@@ -152,17 +152,17 @@ export default function Contact() {
                 href={item.href}
                 target={item.href.startsWith("mailto") || item.href.startsWith("tel") ? "_self" : "_blank"}
                 rel="noopener noreferrer"
-                className="flex items-center justify-between gap-4 bg-[#111318] border border-[#1E222D] rounded-xl px-5 py-4 hover:border-[#2E3544] hover:-translate-y-0.5 transition-all duration-200 group h-full"
+                className="flex items-center justify-between gap-4 bg-panel border border-line rounded-xl px-5 py-4 hover:border-line-strong hover:-translate-y-0.5 transition-all duration-200 group h-full"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-9 h-9 rounded-lg bg-[#14171F] border border-[#1E222D] flex items-center justify-center text-[#9CA3AF] group-hover:text-[#F4F4F5] flex-shrink-0 transition-colors">
+                  <div className="w-9 h-9 rounded-lg bg-elev border border-line flex items-center justify-center text-muted group-hover:text-fg flex-shrink-0 transition-colors">
                     {item.icon}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] text-[#6B7280] uppercase tracking-wider mb-0.5">
+                    <p className="font-mono text-[10px] text-dim uppercase tracking-wider mb-0.5">
                       {item.label}
                     </p>
-                    <p className="text-xs sm:text-sm font-medium text-[#F4F4F5] truncate">
+                    <p className="text-xs sm:text-sm font-medium text-fg truncate">
                       {item.value}
                     </p>
                   </div>
@@ -172,21 +172,21 @@ export default function Contact() {
                   {item.copyValue && <CopyButton textToCopy={item.copyValue} />}
                   <ArrowUpRight
                     size={14}
-                    className="text-[#6B7280] group-hover:text-[#F4F4F5] transition-colors"
+                    className="text-dim group-hover:text-fg transition-colors"
                   />
                 </div>
               </a>
             ) : (
-              <div className="flex items-center justify-between gap-4 bg-[#111318] border border-[#1E222D] rounded-xl px-5 py-4 h-full">
+              <div className="flex items-center justify-between gap-4 bg-panel border border-line rounded-xl px-5 py-4 h-full">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-9 h-9 rounded-lg bg-[#14171F] border border-[#1E222D] flex items-center justify-center text-[#9CA3AF] flex-shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-elev border border-line flex items-center justify-center text-muted flex-shrink-0">
                     {item.icon}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] text-[#6B7280] uppercase tracking-wider mb-0.5">
+                    <p className="font-mono text-[10px] text-dim uppercase tracking-wider mb-0.5">
                       {item.label}
                     </p>
-                    <p className="text-xs sm:text-sm font-medium text-[#F4F4F5] truncate">
+                    <p className="text-xs sm:text-sm font-medium text-fg truncate">
                       {item.value}
                     </p>
                   </div>

@@ -143,6 +143,10 @@ export const portfolioData = {
       "Meta WhatsApp Cloud API",
       "Gemini API & Tool Calling",
       "Data Pipelines & Webhooks",
+      "Structured Multimodal Extraction",
+      "Stateful Media Tracking",
+      "Microsoft Graph API Sync",
+      "Error Handling & Retry Pipelines",
     ],
     infrastructureAndDevOps: [
       "AWS (EC2, Cloud Hosting)",

@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
+import CaseStudies from "@/components/CaseStudies";
 import ProjectGrid from "@/components/ProjectGrid";
 import ArchitectureMatrix from "@/components/ArchitectureMatrix";
 import Certifications from "@/components/Certifications";
@@ -81,7 +82,7 @@ const structuredData = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#090A0F] text-[#F4F4F5]">
+    <main className="min-h-screen bg-bg text-fg">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -91,7 +92,7 @@ export default function Home() {
 
       {/* 1px Hairline Divider */}
       <div className="max-w-[1280px] mx-auto px-6 md:px-10">
-        <div className="h-px bg-[#1E222D]" />
+        <div className="h-px bg-line" />
       </div>
 
       {/* 2. Experience: Botify-Agents & NileFlow AI */}
@@ -99,7 +100,15 @@ export default function Home() {
 
       {/* 1px Hairline Divider */}
       <div className="max-w-[1280px] mx-auto px-6 md:px-10">
-        <div className="h-px bg-[#1E222D]" />
+        <div className="h-px bg-line" />
+      </div>
+
+      {/* 2b. Case Studies: Problem → System → Impact diagrams */}
+      <CaseStudies />
+
+      {/* 1px Hairline Divider */}
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+        <div className="h-px bg-line" />
       </div>
 
       {/* 3. Featured Projects: 5 Exact Independent Architectures */}
@@ -107,7 +116,7 @@ export default function Home() {
 
       {/* 1px Hairline Divider */}
       <div className="max-w-[1280px] mx-auto px-6 md:px-10">
-        <div className="h-px bg-[#1E222D]" />
+        <div className="h-px bg-line" />
       </div>
 
       {/* 4. Technical Skills Matrix: Backend, PostgreSQL/DB, Automation, DevOps, Hardware */}
@@ -115,7 +124,7 @@ export default function Home() {
 
       {/* 1px Hairline Divider */}
       <div className="max-w-[1280px] mx-auto px-6 md:px-10">
-        <div className="h-px bg-[#1E222D]" />
+        <div className="h-px bg-line" />
       </div>
 
       {/* 5. Education, Certifications & Languages */}
@@ -123,7 +132,7 @@ export default function Home() {
 
       {/* 1px Hairline Divider */}
       <div className="max-w-[1280px] mx-auto px-6 md:px-10">
-        <div className="h-px bg-[#1E222D]" />
+        <div className="h-px bg-line" />
       </div>
 
       {/* 6. Contact Channels */}

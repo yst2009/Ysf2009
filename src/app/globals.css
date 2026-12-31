@@ -1,8 +1,59 @@
 @import "tailwindcss";
 
-:root {
-  --background: #090A0F;
-  --foreground: #F4F4F5;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="dark"] {
+  --bg: #090a0f;
+  --panel: #111318;
+  --elev: #14171f;
+  --elev-hi: #1a1e28;
+  --well: #0e1015;
+  --line: #1e222d;
+  --line-strong: #2e3544;
+  --fg: #f4f4f5;
+  --muted: #9ca3af;
+  --dim: #6b7280;
+  --accent: #34d399;
+  --danger: #f87171;
+  --info: #38bdf8;
+  --warn: #fbbf24;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f5f5f6;
+  --panel: #ffffff;
+  --elev: #f0f1f3;
+  --elev-hi: #e7e8ec;
+  --well: #f4f5f7;
+  --line: #e2e3e7;
+  --line-strong: #c7c9d1;
+  --fg: #0b0b0f;
+  --muted: #52525b;
+  --dim: #80808a;
+  --accent: #059669;
+  --danger: #dc2626;
+  --info: #0284c7;
+  --warn: #b45309;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-elev: var(--elev);
+  --color-elev-hi: var(--elev-hi);
+  --color-well: var(--well);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --color-warn: var(--warn);
 }
 
 * {
@@ -14,8 +65,8 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--fg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -26,20 +77,48 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #090A0F;
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E222D;
+  background: var(--line);
   border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2E3544;
+  background: var(--line-strong);
 }
 
 /* Subtle selection highlight */
 ::selection {
-  background: #1E222D;
-  color: #F4F4F5;
+  background: var(--line);
+  color: var(--fg);
+}
+
+/* Workflow diagram wires */
+@keyframes wireDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes wireFlowY {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(500%);
+  }
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
 }
