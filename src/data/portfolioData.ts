@@ -42,7 +42,7 @@ export const portfolioData = {
     github: "https://github.com/yst2009",
     linkedin: "https://linkedin.com/in/youssef-mohamad-1464293ab",
     summary:
-      "Backend Engineer specialized in building scalable, multi-tenant architectures and event-driven automation pipelines. Strong command of advanced PostgreSQL (PL/pgSQL, performance tuning) and production deployments using Docker, AWS, and Cloudflare for secure, high-concurrency systems. Currently building Botify-Agents, a multi-tenant AI sales platform for real estate.",
+      "Backend & AI Automation Engineer helping B2B companies turn manual chats and operations into 24/7 revenue systems. I architect scalable, multi-tenant platforms using advanced PostgreSQL (PL/pgSQL, performance tuning), Redis, Docker, and AWS—built for speed, reliability, and real-world business growth. Currently building Botify-Agents, a multi-tenant AI sales platform for real estate brokerages.",
   },
 
   // التعليم
@@ -63,9 +63,9 @@ export const portfolioData = {
       link: "https://www.dextrasolutions.tech/",
       linkLabel: "https://www.dextrasolutions.tech/",
       points: [
-        "AI agents handle WhatsApp text/voice leads, match live inventory, and send photos to help close deals.",
-        "Architected a multi-tenant SaaS using Redis & Supabase (PostgreSQL), achieving 9s text / 15s voice / 12s image response latency with strict tenant isolation.",
-        "Built a full executive dashboard (Analytics, Chat Panel, Inventory, CRM, Billing) for multi-tenant SaaS management.",
+        "Turn WhatsApp leads into qualified deals 24/7: AI agents handle text/voice inquiries, match live inventory, and send property photos instantly—so no lead is ever lost to slow follow-up.",
+        "Built to scale across multiple brokerages at low latency: Architected a multi-tenant SaaS using Redis & Supabase (PostgreSQL) with strict tenant isolation, delivering 9s text / 15s voice / 12s image replies.",
+        "One control center for management & sales teams: Built a full executive dashboard (Analytics, Chat Panel, Inventory, CRM, Billing) giving founders live visibility into leads, subscriptions, and agent handoffs.",
       ],
       techStack: ["React", "n8n", "Supabase", "PostgreSQL", "Redis", "Cloudflare", "WhatsApp Cloud API", "Docker"],
     },
@@ -77,9 +77,9 @@ export const portfolioData = {
       subtitle: "Voice-driven B2B pharmaceutical ordering and inventory platform built across 3 integrated subsystems",
       link: "https://github.com/yst2009/Nile-Flow-ai/",
       points: [
-        "Subsystem 1 (Voice Ingestion & In-DB Search): Built a phonetic search engine via PostgreSQL pg_trgm to resolve medical voice typos, backed by PL/pgSQL & json_agg routines cutting latency to 5s text / 10s voice.",
-        "Subsystem 2 (Automated Supabase Ingestion): Engineered an event-driven dispatch pipeline that captures finalized orders and synchronizes records directly into Supabase in real-time.",
-        "Subsystem 3 (Microsoft 365 Cloud File Sync): Built an automated cloud pipeline watching Microsoft 365 / Excel files to continuously ingest new pharma inventory and catalog updates into the database.",
+        "Eliminated misheard orders & slow lookups: Built a voice-to-order phonetic search engine via PostgreSQL pg_trgm, PL/pgSQL, and json_agg that understands noisy medical voice notes—cutting lookup latency to 5s text / 10s voice.",
+        "Zero manual order entry: Engineered an event-driven Supabase dispatch pipeline that captures finalized orders and syncs records in real-time.",
+        "Always up-to-date catalog with zero spreadsheet work: Built an automated Microsoft 365 / Excel sync pipeline that continuously pulls new pharma inventory and catalog updates into the database.",
       ],
       techStack: ["PostgreSQL", "Supabase", "PL/pgSQL", "pg_trgm", "Microsoft 365", "Webhooks", "ETL"],
     },
