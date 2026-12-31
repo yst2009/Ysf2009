@@ -73,7 +73,7 @@ export default function Navbar() {
           {/* Right CTA */}
           <div className="hidden md:flex items-center gap-3">
             <a
-              href={personal.linkedin}
+              href={`https://wa.me/20${personal.phone.slice(1)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-fg bg-elev border border-line rounded-lg px-3.5 py-2 hover:border-line-strong hover:bg-elev-hi transition-all duration-200"
@@ -115,7 +115,7 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href={personal.linkedin}
+              href={`https://wa.me/20${personal.phone.slice(1)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 text-xs font-mono font-medium text-fg bg-elev border border-line rounded-lg py-3 mt-2"
