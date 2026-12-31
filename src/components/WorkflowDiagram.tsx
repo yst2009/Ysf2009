@@ -25,6 +25,15 @@ import { workflows, type WorkflowIcon, type WorkflowNode } from "@/data/workflow
 const EM = "#10B981";
 const PK = "#EC4899";
 
+const CANVAS_BG = "#F8FAFC";
+const DOT = "#CBD5E1";
+const NODE_BG = "#FFFFFF";
+const NODE_BORDER = "#E2E8F0";
+const NODE_TEXT = "#0F172A";
+const NODE_SUB = "#64748B";
+const BAR_BG = "#F1F5F9";
+const BAR_TEXT = "#475569";
+
 type IconComp = React.ComponentType<{
   size?: number;
   strokeWidth?: number;
@@ -75,8 +84,8 @@ function wirePath(
 
 function glowFor(color: string, strong: boolean) {
   return strong
-    ? `0 0 0 1px ${color}80, 0 0 22px ${color}55, inset 0 0 12px ${color}18`
-    : `0 0 0 1px ${color}40`;
+    ? `0 0 0 1px ${color}99, 0 4px 14px ${color}33`
+    : `0 1px 2px rgba(15,23,42,0.06), 0 0 0 1px ${color}40`;
 }
 
 function NodeIcon({
@@ -91,10 +100,11 @@ function NodeIcon({
   const Icon = ICONS[icon];
   return (
     <span
-      className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md border bg-[#18181B] transition-colors"
+      className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-md border transition-colors"
       style={{
-        borderColor: active ? `${color}66` : "#323236",
-        color: active ? color : "#A1A1AA",
+        backgroundColor: active ? `${color}14` : BAR_BG,
+        borderColor: active ? `${color}66` : NODE_BORDER,
+        color: active ? color : NODE_SUB,
       }}
     >
       <Icon size={13} strokeWidth={1.6} />
@@ -225,9 +235,8 @@ export default function WorkflowDiagram({
   };
 
   const canvasStyle: React.CSSProperties = {
-    backgroundColor: "#18181B",
-    backgroundImage:
-      "radial-gradient(circle, #2A2A2E 1px, transparent 1px)",
+    backgroundColor: CANVAS_BG,
+    backgroundImage: `radial-gradient(circle, ${DOT} 1px, transparent 1px)`,
     backgroundSize: "16px 16px",
   };
 
@@ -235,10 +244,14 @@ export default function WorkflowDiagram({
 
   return (
     <div ref={ref} className="mt-1">
-      {/* ───────── Desktop n8n-style canvas ───────── */}
+      {/* ───────── Desktop blueprint canvas ───────── */}
       <div
-        className="relative hidden overflow-hidden rounded-lg border border-[#323236] select-none md:block"
-        style={{ ...canvasStyle, aspectRatio: `${wf.width} / ${wf.height}` }}
+        className="relative hidden overflow-hidden rounded-lg border select-none md:block"
+        style={{
+          ...canvasStyle,
+          borderColor: NODE_BORDER,
+          aspectRatio: `${wf.width} / ${wf.height}`,
+        }}
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
         onClick={() => setSelected(null)}
@@ -250,7 +263,12 @@ export default function WorkflowDiagram({
             e.stopPropagation();
             play();
           }}
-          className="absolute right-2 top-2 z-30 inline-flex items-center gap-1 rounded-md border border-[#323236] bg-[#222225]/90 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-[#A1A1AA] transition-colors hover:border-emerald-400/50 hover:text-white"
+          className="absolute right-2 top-2 z-30 inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono text-[9px] uppercase tracking-wider transition-colors"
+          style={{
+            borderColor: NODE_BORDER,
+            backgroundColor: "rgba(255,255,255,0.92)",
+            color: BAR_TEXT,
+          }}
         >
           <Play size={8} strokeWidth={2} className="fill-current" />
           Replay Flow
@@ -286,31 +304,31 @@ export default function WorkflowDiagram({
                 eStage < stage;
               const dim = linkActive ? !related : focusId !== null && !related;
 
-              let stroke = "#3A3A44";
-              let strokeWidth = 1.3;
-              let opacity = 0.7;
+              let stroke = "#CBD5E1";
+              let strokeWidth = 1.4;
+              let opacity = 0.9;
               let dash = "4 4";
               let animClass = "animate-[wireDash_1.8s_linear_infinite]";
 
               if (dim) {
-                stroke = "#2E2E35";
-                opacity = 0.45;
+                stroke = "#E2E8F0";
+                opacity = 0.6;
               } else if (related) {
                 stroke = edge.color;
                 strokeWidth = 1.8;
-                opacity = 0.95;
+                opacity = 1;
                 dash = "6 5";
                 animClass = "animate-[wireDash_0.55s_linear_infinite]";
               } else if (flowing) {
                 stroke = edge.color;
-                strokeWidth = 1.9;
+                strokeWidth = 2;
                 opacity = 1;
                 dash = "6 5";
                 animClass = "animate-[wireDash_0.5s_linear_infinite]";
               } else if (done) {
                 stroke = edge.color;
                 strokeWidth = 1.5;
-                opacity = 0.42;
+                opacity = 0.55;
                 dash = "none";
                 animClass = "";
               }
@@ -327,7 +345,7 @@ export default function WorkflowDiagram({
                   />
                   {flowing && !dim && !related && (
                     <g key={`${edge.id}-${stage}`}>
-                      <circle r={5.5} fill={stroke} opacity={0.22}>
+                      <circle r={5} fill={stroke} opacity={0.18}>
                         <animateMotion
                           dur="0.62s"
                           path={edge.d}
@@ -386,9 +404,10 @@ export default function WorkflowDiagram({
                   setSelected((prev) => (prev === node.id ? null : node.id));
                   onNodeClick?.(node.id);
                 }}
-                className="absolute z-10 flex cursor-pointer items-center gap-1.5 rounded-lg border bg-[#222225] px-1.5 text-left transition-all duration-200"
+                className="absolute z-10 flex cursor-pointer items-center gap-1.5 rounded-lg border px-1.5 text-left transition-all duration-200"
                 style={{
-                  opacity: nodeDim ? 0.3 : 1,
+                  opacity: nodeDim ? 0.4 : 1,
+                  backgroundColor: NODE_BG,
                   left: `${(node.x / wf.width) * 100}%`,
                   top: `${(node.y / wf.height) * 100}%`,
                   width: `${(node.w / wf.width) * 100}%`,
@@ -396,36 +415,51 @@ export default function WorkflowDiagram({
                   borderColor: active
                     ? color
                     : completed
-                      ? `${color}55`
-                      : "#323236",
+                      ? `${color}66`
+                      : NODE_BORDER,
                   boxShadow: active
                     ? glowFor(color, true)
                     : completed
                       ? glowFor(color, false)
-                      : "none",
+                      : "0 1px 2px rgba(15,23,42,0.06)",
                   transform: focused ? "translateY(-2px)" : undefined,
                 }}
               >
                 {/* Ports */}
-                <span className="absolute -top-[3px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full border border-[#18181B] bg-[#3A3A44]" />
-                <span className="absolute -bottom-[3px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full border border-[#18181B] bg-[#3A3A44]" />
+                <span
+                  className="absolute -top-[3px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full border bg-[#94A3B8]"
+                  style={{ borderColor: CANVAS_BG }}
+                />
+                <span
+                  className="absolute -bottom-[3px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full border bg-[#94A3B8]"
+                  style={{ borderColor: CANVAS_BG }}
+                />
                 {rightPorts.has(node.id) && (
-                  <span className="absolute -right-[3px] top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full border border-[#18181B] bg-[#3A3A44]" />
+                  <span
+                    className="absolute -right-[3px] top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full border bg-[#94A3B8]"
+                    style={{ borderColor: CANVAS_BG }}
+                  />
                 )}
                 {leftPorts.has(node.id) && (
-                  <span className="absolute -left-[3px] top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full border border-[#18181B] bg-[#3A3A44]" />
+                  <span
+                    className="absolute -left-[3px] top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full border bg-[#94A3B8]"
+                    style={{ borderColor: CANVAS_BG }}
+                  />
                 )}
 
                 <NodeIcon icon={node.icon} color={color} active={active} />
                 <span className="min-w-0 flex-1 leading-none">
                   <span
                     className="block truncate text-[10px] font-medium leading-tight"
-                    style={{ color: active ? "#FFFFFF" : "#E4E4E7" }}
+                    style={{ color: NODE_TEXT }}
                   >
                     {node.label}
                   </span>
                   {node.sub && (
-                    <span className="mt-0.5 block truncate font-mono text-[8px] leading-tight text-[#71717A]">
+                    <span
+                      className="mt-0.5 block truncate font-mono text-[8px] leading-tight"
+                      style={{ color: NODE_SUB }}
+                    >
                       {node.sub}
                     </span>
                   )}
@@ -435,7 +469,7 @@ export default function WorkflowDiagram({
                     className="absolute -right-1 -top-1 h-1.5 w-1.5 rounded-full"
                     style={{
                       backgroundColor: color,
-                      boxShadow: `0 0 8px ${color}`,
+                      boxShadow: `0 0 0 2px ${color}22`,
                     }}
                   />
                 )}
@@ -446,22 +480,28 @@ export default function WorkflowDiagram({
 
         {/* Fixed status bar: never covers workflow nodes */}
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-[30px] items-center gap-2 border-t border-[#323236] bg-[#141416]/95 px-2.5 backdrop-blur"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex h-[30px] items-center gap-2 border-t px-2.5"
+          style={{ backgroundColor: BAR_BG, borderColor: NODE_BORDER }}
           onClick={(e) => e.stopPropagation()}
         >
-          <span className="flex flex-shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider text-[#71717A]">
+          <span
+            className="flex flex-shrink-0 items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider"
+            style={{ color: BAR_TEXT }}
+          >
             <span
               className="inline-block h-1.5 w-1.5 rounded-full"
               style={{
-                backgroundColor: stage >= 0 ? EM : "#3F3F46",
-                boxShadow: stage >= 0 ? `0 0 8px ${EM}` : "none",
+                backgroundColor: stage >= 0 ? EM : "#94A3B8",
               }}
             />
             {stage >= 0
               ? `Step ${String(stage + 1).padStart(2, "0")} / ${String(wf.stages.length).padStart(2, "0")}`
               : "Idle"}
           </span>
-          <span className="h-3 w-px flex-shrink-0 bg-[#323236]" />
+          <span
+            className="h-3 w-px flex-shrink-0"
+            style={{ backgroundColor: DOT }}
+          />
           {statusNode ? (
             <p className="min-w-0 flex-1 truncate text-[10px] leading-none">
               <span
@@ -470,11 +510,16 @@ export default function WorkflowDiagram({
               >
                 {statusNode.label}
               </span>
-              <span className="mx-1.5 text-[#3F3F46]">·</span>
-              <span className="text-[#D4D4D8]">{statusNode.tip}</span>
+              <span className="mx-1.5" style={{ color: DOT }}>
+                ·
+              </span>
+              <span style={{ color: BAR_TEXT }}>{statusNode.tip}</span>
             </p>
           ) : (
-            <p className="min-w-0 flex-1 truncate text-[10px] leading-none text-[#71717A]">
+            <p
+              className="min-w-0 flex-1 truncate text-[10px] leading-none"
+              style={{ color: NODE_SUB }}
+            >
               Hover a node to see its value
             </p>
           )}
@@ -483,11 +528,18 @@ export default function WorkflowDiagram({
 
       {/* ───────── Mobile stacked flow ───────── */}
       <div
-        className="rounded-lg border border-[#323236] p-4 md:hidden"
-        style={{ ...canvasStyle, backgroundSize: "14px 14px" }}
+        className="rounded-lg border p-4 md:hidden"
+        style={{
+          ...canvasStyle,
+          borderColor: NODE_BORDER,
+          backgroundSize: "14px 14px",
+        }}
       >
         <div className="mb-3 flex items-center justify-between">
-          <span className="font-mono text-[9px] uppercase tracking-wider text-[#71717A]">
+          <span
+            className="font-mono text-[9px] uppercase tracking-wider"
+            style={{ color: NODE_SUB }}
+          >
             {stage >= 0
               ? `Step ${String(stage + 1).padStart(2, "0")} / ${String(wf.stages.length).padStart(2, "0")}`
               : "Flow"}
@@ -495,7 +547,12 @@ export default function WorkflowDiagram({
           <button
             type="button"
             onClick={play}
-            className="inline-flex items-center gap-1 rounded-md border border-[#323236] bg-[#222225] px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-[#A1A1AA]"
+            className="inline-flex items-center gap-1 rounded-md border px-2 py-1 font-mono text-[9px] uppercase tracking-wider"
+            style={{
+              borderColor: NODE_BORDER,
+              backgroundColor: NODE_BG,
+              color: BAR_TEXT,
+            }}
           >
             <Play size={8} strokeWidth={2} className="fill-current" />
             Replay Flow
@@ -508,7 +565,10 @@ export default function WorkflowDiagram({
           return (
             <div key={i}>
               {i > 0 && (
-                <div className="relative mx-auto my-1 h-5 w-px overflow-hidden bg-[#323236]">
+                <div
+                  className="relative mx-auto my-1 h-5 w-px overflow-hidden"
+                  style={{ backgroundColor: DOT }}
+                >
                   {(executing || stage < 0) && (
                     <span
                       className="absolute left-0 top-0 h-2 w-px animate-[wireFlowY_0.6s_linear_infinite]"
@@ -531,14 +591,17 @@ export default function WorkflowDiagram({
                       onClick={() =>
                         setSelected((prev) => (prev === id ? null : id))
                       }
-                      className="flex flex-1 basis-[42%] items-center gap-2 rounded-lg border bg-[#222225] px-2 py-2 text-left"
+                      className="flex flex-1 basis-[42%] items-center gap-2 rounded-lg border px-2 py-2 text-left"
                       style={{
+                        backgroundColor: NODE_BG,
                         borderColor: active
                           ? color
                           : completed
-                            ? `${color}55`
-                            : "#323236",
-                        boxShadow: active ? glowFor(color, true) : "none",
+                            ? `${color}66`
+                            : NODE_BORDER,
+                        boxShadow: active
+                          ? glowFor(color, true)
+                          : "0 1px 2px rgba(15,23,42,0.06)",
                       }}
                     >
                       <NodeIcon
@@ -549,12 +612,15 @@ export default function WorkflowDiagram({
                       <span className="min-w-0 flex-1">
                         <span
                           className="block text-[10px] font-medium leading-tight"
-                          style={{ color: active ? "#FFFFFF" : "#E4E4E7" }}
+                          style={{ color: NODE_TEXT }}
                         >
                           {node.label}
                         </span>
                         {node.sub && (
-                          <span className="mt-0.5 block font-mono text-[8px] leading-tight text-[#71717A]">
+                          <span
+                            className="mt-0.5 block font-mono text-[8px] leading-tight"
+                            style={{ color: NODE_SUB }}
+                          >
                             {node.sub}
                           </span>
                         )}
@@ -568,14 +634,20 @@ export default function WorkflowDiagram({
         })}
 
         {mobileFocus && (
-          <div className="mt-3 rounded-md border border-[#323236] bg-[#222225] px-3 py-2">
+          <div
+            className="mt-3 rounded-md border px-3 py-2"
+            style={{ backgroundColor: BAR_BG, borderColor: NODE_BORDER }}
+          >
             <p
               className="font-mono text-[9px] uppercase tracking-widest"
               style={{ color: mobileFocus.router ? PK : EM }}
             >
               {mobileFocus.label}
             </p>
-            <p className="mt-1 text-[11px] leading-snug text-[#D4D4D8]">
+            <p
+              className="mt-1 text-[11px] leading-snug"
+              style={{ color: BAR_TEXT }}
+            >
               {mobileFocus.tip}
             </p>
           </div>
